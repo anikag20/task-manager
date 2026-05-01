@@ -1,7 +1,6 @@
 const { Task, User, Project } = require('../models');
 
 
-// 🔹 LIST TASKS
 exports.list = async (req, res, next) => {
   try {
     const user = req.session?.user;
@@ -35,7 +34,6 @@ exports.list = async (req, res, next) => {
 };
 
 
-// 🔹 CREATE PAGE
 exports.createPage = async (req, res, next) => {
   try {
     const users = await User.findAll({ attributes: ['id', 'name'] });
@@ -49,7 +47,6 @@ exports.createPage = async (req, res, next) => {
 };
 
 
-// 🔹 CREATE TASK
 exports.create = async (req, res, next) => {
   try {
     const user = req.session?.user;
@@ -87,7 +84,6 @@ exports.create = async (req, res, next) => {
 };
 
 
-// 🔹 UPDATE STATUS (MEMBER + ADMIN)
 exports.updateStatus = async (req, res, next) => {
   try {
     const user = req.session?.user;
@@ -112,7 +108,6 @@ exports.updateStatus = async (req, res, next) => {
 };
 
 
-// 🔹 EDIT PAGE
 exports.editPage = async (req, res, next) => {
   try {
     const task = await Task.findByPk(req.params.id);
@@ -129,7 +124,6 @@ exports.editPage = async (req, res, next) => {
 };
 
 
-// 🔹 UPDATE TASK
 exports.updateTask = async (req, res, next) => {
   try {
     const task = await Task.findByPk(req.params.id);
@@ -156,7 +150,6 @@ exports.updateTask = async (req, res, next) => {
 };
 
 
-// 🔹 DELETE TASK
 exports.deleteTask = async (req, res, next) => {
   try {
     const task = await Task.findByPk(req.params.id);

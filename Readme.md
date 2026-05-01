@@ -2,11 +2,11 @@
 
 A full-stack task management application built with:
 
-* Node.js (Express.js)
-* EJS (Server-side rendering)
-* PostgreSQL
-* Sequelize ORM
-* Session-based authentication
+- Node.js (Express.js)
+- EJS (Server-side rendering)
+- PostgreSQL
+- Sequelize ORM
+- Session-based authentication
 
 ---
 
@@ -102,13 +102,13 @@ http://localhost:3000
 
 ### Admin
 
-* Email: [admin@test.com](mailto:admin@test.com)
-* Password: password123
+- Email: [admin@test.com](mailto:admin@test.com)
+- Password: password123
 
 ### Member
 
-* Email: [member@test.com](mailto:member@test.com)
-* Password: password123
+- Email: [member@test.com](mailto:member@test.com)
+- Password: password123
 
 ---
 
@@ -116,15 +116,15 @@ http://localhost:3000
 
 ## Admin
 
-* Create projects
-* Create and assign tasks
-* Edit and delete tasks
-* View analytics dashboard
+- Create projects
+- Create and assign tasks
+- Edit and delete tasks
+- View analytics dashboard
 
 ## Member
 
-* View assigned tasks
-* Update task status
+- View assigned tasks
+- Update task status
 
 ---
 
@@ -152,8 +152,8 @@ src/config/config.js
 
 ### Database Connection Error
 
-* PostgreSQL must be running
-* Check `.env` credentials
+- PostgreSQL must be running
+- Check `.env` credentials
 
 ---
 
@@ -190,12 +190,12 @@ src/
 
 # 🧠 Notes
 
-* Do NOT commit `.env`
-* Use `.env.example`
-* Uses session-based authentication (no JWT)
+- Do NOT commit `.env`
+- Use `.env.example`
+- Uses session-based authentication (no JWT)
 
 ---
 
 # 👨‍💻 Author
 
-Manas Singh
+Anika Goel

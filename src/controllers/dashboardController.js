@@ -14,7 +14,6 @@ exports.dashboard = async (req, res) => {
     });
   }
 
-  // MEMBER
   const tasks = await Task.findAll({
     where: { assigned_to: user.id }
   });
