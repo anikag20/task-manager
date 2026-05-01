@@ -2,17 +2,18 @@
 
 A full-stack task management application built with:
 
-- Node.js (Express.js)
-- EJS (Server-side rendering)
-- PostgreSQL
-- Sequelize ORM
-- Session-based authentication
+* Node.js (Express.js)
+* EJS (Server-side rendering)
+* PostgreSQL (Neon Cloud Database)
+* Sequelize ORM
+* Session-based authentication
+* Railway Deployment
 
 ---
 
 # 🚀 Getting Started
 
-Follow these steps exactly to run the project locally.
+Follow these steps to run the project locally or deploy.
 
 ---
 
@@ -46,27 +47,21 @@ Update `.env`:
 ```env
 PORT=3000
 
-DB_HOST=127.0.0.1
-DB_USER=postgres
-DB_PASS=yourpassword
-DB_NAME=task_manager
+# Neon PostgreSQL Database URL
+DATABASE_URL=your_neon_database_url_here
 
 SESSION_SECRET=your_super_secret_key
 ```
 
----
+Example:
 
-## 4. Setup PostgreSQL Database
-
-Create database manually:
-
-```sql
-CREATE DATABASE task_manager;
+```env
+DATABASE_URL=postgresql://username:password@host/dbname?sslmode=require
 ```
 
 ---
 
-## 5. Run Migrations
+## 4. Run Migrations
 
 ```bash
 npx sequelize-cli db:migrate
@@ -74,7 +69,7 @@ npx sequelize-cli db:migrate
 
 ---
 
-## 6. Seed Demo Data
+## 5. Seed Demo Data
 
 ```bash
 npx sequelize-cli db:seed:all
@@ -82,7 +77,7 @@ npx sequelize-cli db:seed:all
 
 ---
 
-## 7. Start the Server
+## 6. Start the Server
 
 ```bash
 npm start
@@ -90,10 +85,30 @@ npm start
 
 ---
 
-## 8. Open in Browser
+## 7. Open in Browser
 
 ```
 http://localhost:3000
+```
+
+---
+
+# 🌐 Deployment (Railway + Neon)
+
+This project is deployed using:
+
+* **Railway** → Backend Hosting
+* **Neon PostgreSQL** → Cloud Database
+
+### Required Railway Environment Variables
+
+Add these variables in Railway dashboard:
+
+```env
+DATABASE_URL=your_neon_database_url
+SESSION_SECRET=your_secret_key
+PORT=3000
+NODE_ENV=production
 ```
 
 ---
@@ -102,13 +117,13 @@ http://localhost:3000
 
 ### Admin
 
-- Email: [admin@test.com](mailto:admin@test.com)
-- Password: password123
+Email: [admin@test.com](mailto:admin@test.com)
+Password: password123
 
 ### Member
 
-- Email: [member@test.com](mailto:member@test.com)
-- Password: password123
+Email: [member@test.com](mailto:member@test.com)
+Password: password123
 
 ---
 
@@ -116,15 +131,17 @@ http://localhost:3000
 
 ## Admin
 
-- Create projects
-- Create and assign tasks
-- Edit and delete tasks
-- View analytics dashboard
+* Create projects
+* Create tasks
+* Assign tasks to members
+* Edit tasks
+* Delete tasks
+* View analytics dashboard
 
 ## Member
 
-- View assigned tasks
-- Update task status
+* View assigned tasks
+* Update task status
 
 ---
 
@@ -140,24 +157,34 @@ npm run seed
 
 # ⚠️ Common Issues
 
-### Sequelize Config Error
+## DATABASE_URL Not Found Error
 
-Ensure `.sequelizerc` points to:
+Make sure `.env` contains:
 
-```
-src/config/config.js
+```env
+DATABASE_URL=your_neon_database_url
 ```
 
 ---
 
-### Database Connection Error
+## SSL Connection Error (Neon)
 
-- PostgreSQL must be running
-- Check `.env` credentials
+Ensure Sequelize config includes:
+
+```js
+dialectOptions: {
+  ssl: {
+    require: true,
+    rejectUnauthorized: false,
+  },
+}
+```
 
 ---
 
-### Tables Not Found
+## Tables Not Found
+
+Run:
 
 ```bash
 npx sequelize-cli db:migrate
@@ -165,7 +192,9 @@ npx sequelize-cli db:migrate
 
 ---
 
-### Login Not Working
+## Demo Login Not Working
+
+Run:
 
 ```bash
 npx sequelize-cli db:seed:all
@@ -190,12 +219,14 @@ src/
 
 # 🧠 Notes
 
-- Do NOT commit `.env`
-- Use `.env.example`
-- Uses session-based authentication (no JWT)
+* Do NOT commit `.env`
+* Use `.env.example`
+* Uses session-based authentication (no JWT)
+* Supports Neon PostgreSQL cloud database
+* Ready for Railway deployment
 
 ---
 
 # 👨‍💻 Author
 
-Anika Goel
+**Anika Goel**
